@@ -15,7 +15,7 @@ Each top-level entry under `skills/` is a self-contained skill — copy the dire
 ```bash
 # Pick one skill (replace <skill-name>) and drop it into your user-level skills dir.
 SKILL=index-references
-git clone https://github.com/<your-username>/claude-skills /tmp/claude-skills && \
+git clone https://github.com/xzljq/claude-skills /tmp/claude-skills && \
   mkdir -p ~/.claude/skills && \
   cp -r /tmp/claude-skills/skills/$SKILL ~/.claude/skills/ && \
   rm -rf /tmp/claude-skills
@@ -26,7 +26,7 @@ After install, open Claude Code and the slash command (e.g. `/index-references`)
 ## Install (all skills)
 
 ```bash
-git clone https://github.com/<your-username>/claude-skills /tmp/claude-skills && \
+git clone https://github.com/xzljq/claude-skills /tmp/claude-skills && \
   mkdir -p ~/.claude/skills && \
   cp -r /tmp/claude-skills/skills/* ~/.claude/skills/ && \
   rm -rf /tmp/claude-skills
