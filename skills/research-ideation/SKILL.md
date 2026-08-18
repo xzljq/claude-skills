@@ -84,17 +84,71 @@ systematically discard the novelty the step exists to find.
 Attribution is carried forward because it is informative later, not because it
 ranks anything now.
 
-Keep the full union in the record. Before the expensive novelty check, exclude
-only candidates that fail a non-novelty gate: they are not falsifiable, have no
-main-metric redemption chain, rely on an obviously gameable metric, violate the
-stated constraints, or are strictly dominated by a cheaper and stronger
-formulation. Record every exclusion and its reason; never label these excluded
-candidates "not novel."
+Keep the full union in the record. Before the expensive novelty check, run one
+**pre-novelty screen** with two layers. The layers serve different purposes:
+hard gates remove invalid candidates; triage ranks the survivors.
+
+**Layer A — hard gates.** Exclude a candidate only if:
+
+- its core claim is not falsifiable;
+- it has neither a main-metric redemption chain nor a diagnostic endpoint that
+  could change practice;
+- its proposed metric has an obvious gaming path;
+- it violates the stated constraints, including having no discriminating
+  experiment that is possible under them; or
+- it is strictly dominated by a cheaper and stronger formulation.
+
+Record every exclusion and its reason; never label these candidates "not
+novel." A candidate that is merely uncertain or expensive survives this layer.
+
+**Layer B — low-cost triage.** For every survivor, make a rough, evidence-labeled
+assessment of:
+
+- the scientific payoff if the claim is true, including the minimum worthwhile
+  movement on a field-recognized main metric; for diagnostic work, use the
+  importance of the failure and the strength of the actionable implication;
+- mechanism plausibility;
+- whether the cheapest discriminating experiment would test the full redemption
+  chain rather than an easy proxy;
+- the likelihood of reaching the minimum worthwhile effect; and
+- the time and compute needed to obtain the first decisive evidence.
+
+Use ordinal judgments with reasons unless calibrated estimates exist. These are
+ranking factors, not additional pass/fail gates. The detailed feasibility
+assessment remains in Step 5.
 
 Run full mode ② checks on at most **five candidates at a time**. If more than
-five survive the non-novelty gates, present the survivor list with trade-offs
-and ask the user which **three to five** should enter the novelty-check budget.
-Do not silently discard the overflow or imply that it has been novelty-checked.
+five survive, build a provisional shortlist of three to five. Allocate the
+novelty-check budget in three stages; these are sequential decisions, not scores
+to average.
+
+**Stage 1 — prior-art threshold.** Drop a candidate from budget contention only
+when the Step 1 literature boundary already shows that its core mechanism and
+claimed contribution are occupied. Close work alone is not enough: narrow the
+claim first and retain the candidate if a meaningful gap remains. Record the
+decision without calling it a completed novelty check.
+
+**Stage 2 — rank by decision value of checking.** Rank candidates by how much a
+mode ② check is expected to change the pursue/defer decision, relative to the
+cost of that check. The candidate's conditional scientific payoff and the
+Layer-B feasibility triage determine how consequential that decision would be;
+current uncertainty about prior art determines how likely the check is to
+change it. Do not substitute `redemption-chain strength × P(uncovered)` as a
+final idea score.
+
+**Stage 3 — apply set-level constraints.** Diversity is a property of the chosen
+set, not a score on any single candidate: normally cap one mechanism family at
+**two slots**, so the budget spans distinct hypotheses rather than variants of
+one. Treat this as a portfolio default, not a reason to override clear
+dominance; state any exception.
+
+Present the provisional shortlist with a one-line reason for each candidate and
+list all deferred survivors in ranked order. If candidates differ materially in
+research direction, risk/payoff, or compute commitment, stop for the user's
+choice before Step 4. Proceed automatically only when the ordering follows from
+clear dominance and does not choose a new research direction. Deferred
+candidates stay in the ledger as "not novelty-checked", eligible for a later
+round.
 
 ### Step 4 — Novelty check (mandatory)
 
@@ -103,13 +157,15 @@ Every candidate admitted to the novelty-check budget goes through
 novelty check may not be presented as novel or included in the final ranked
 set. This is the first novelty filter on the pool.
 
-### Step 5 — Joint feasibility assessment
+### Step 5 — Full joint feasibility assessment and final ranking
 
-Once the pool is narrowed to a few genuinely promising candidates, **this is
-where two models are used for confirmation rather than breadth.** For each
-surviving candidate, have both Claude and Codex assess it against a concrete
-question — is the mechanism plausible, would the minimal experiment actually
-falsify it, will the main metric move, what is the most likely non-result.
+The Step 3 triage is deliberately cheap and provisional. Once novelty checking
+has narrowed the pool, **this is where two models are used for confirmation
+rather than breadth.** For each surviving candidate, have both Claude and Codex
+reassess it using the verified closest prior art and a concrete proposed test:
+is the mechanism plausible, would the minimal experiment actually falsify the
+full redemption chain, is a worthwhile main-metric effect plausible, what will
+the first decisive evidence cost, and what is the most likely non-result.
 
 Agreement is meaningful here in a way it is not at Step 3, because the claim
 being judged is specific rather than open-ended. Disagreement here is a
